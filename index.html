@@ -183,13 +183,14 @@ JET:{n:'Jet Sweep',d:'Slot receiver in full-speed motion takes it around the edg
 DRAW:{n:'Draw',d:'Show pass, let the rush run upfield, hand it off late.',m:4.3,sd:4.6},
 ZR:{n:'Zone Read',d:'Inside Zone with the backside end unblocked; the QB gives or keeps.',m:4.7,sd:4.6},
 OPT:{n:'Speed Option',d:'QB attacks the edge and pitches or keeps off the end man.',m:4.5,sd:5.8,o:1},
+QBD:{n:'QB Draw',d:'Show pass, the QB drops back, then takes off up the middle.',m:4.4,sd:4.6},
 QBP:{n:'QB Power',d:'Gap blocking with the back as an extra lead blocker for the QB.',m:4.0,sd:3.2},
 SNK:{n:'QB Sneak',d:'QB pushes behind the center. Inches only.',m:1.8,sd:1.1},
 WHAM:{n:'Wham',d:'Tight end comes across to blindside an unblocked tackle.',m:4.2,sd:3.6}
 };
 const PERS={
-'10':{nm:'Spread',d:'1 RB, 4 WR',blk:5,gun:1,p:['IZ','ZR','OPT','JET','DRAW','QBP']},
-'11':{nm:'Ace',d:'1 RB, 1 TE, 3 WR',blk:6,gun:1,p:['IZ','OZ','CTR','PIN','JET','ZR','QBP','DRAW']},
+'10':{nm:'Spread',d:'1 RB, 4 WR',blk:5,gun:1,p:['IZ','ZR','OPT','JET','DRAW','QBD','QBP']},
+'11':{nm:'Ace',d:'1 RB, 1 TE, 3 WR',blk:6,gun:1,p:['IZ','OZ','CTR','PIN','JET','ZR','QBP','DRAW','QBD']},
 '12':{nm:'Two tight',d:'1 RB, 2 TE, 2 WR',blk:7,p:['IZ','OZ','DUO','PWR','CTR','TOSS','PIN','WHAM','SNK']},
 '21':{nm:'I-form',d:'2 RB, 1 TE, 2 WR',blk:7,p:['IZ','OZ','ISO','PWR','TRAP','TOSS','BUCK','DIVE','SNK']},
 '22':{nm:'Heavy',d:'2 RB, 2 TE, 1 WR',blk:8,p:['DUO','PWR','ISO','DIVE','TOSS','WHAM','SNK']},
@@ -208,25 +209,25 @@ const FRONTS={
 'TITE':{n:'Tite (4i-0-4i)',box:7,sh:['two','single'],st:['IZ','DUO','ISO','DIVE','QBP'],wk:['OZ','TOSS','JET','PIN'],
  why:['the 4i-0-4i line walls off both A and B gaps','with everyone pinched inside, the perimeter is wide open'],
  p:[['B',1.4,-5.6],['E',1,-2.5],['N',1,0],['E',1,2.5],['B',1.4,5.6],['W',5,-1.8],['M',5,1.8]]},
-'NICK':{n:'4-2-5 Nickel',box:6,nb:1,sh:['two','single'],st:['JET','ZR','OPT','OZ'],wk:['PWR','DUO','ISO','DIVE','WHAM','DRAW'],
+'NICK':{n:'4-2-5 Nickel',box:6,nb:1,sh:['two','single'],st:['JET','ZR','OPT','OZ'],wk:['PWR','DUO','ISO','DIVE','WHAM','DRAW','QBD'],
  why:['five defensive backs bring speed to the edge and the slot','only six in the box, so downhill gap runs out-number it'],
  p:[['E',1,-4.2],['T',1,-1.4],['T',1,1.4],['E',1,4.2],['W',4.8,-1.6],['M',4.8,1.6]]},
 'STACK':{n:'3-3-5 Stack',box:6,nb:1,sh:['two','single'],st:['ZR','OPT','QBP','JET'],wk:['PWR','DIVE','DUO','ISO'],
  why:['stacked linebackers scrape and swap gaps, scrambling the read keys','it is light up front, so double-teams and lead blocks move it'],
  p:[['E',1,-3.5],['N',1,0],['E',1,3.5],['W',4.5,-3.5],['M',4.5,0],['S',4.5,3.5]]},
-'BEAR':{n:'46 Bear',box:8,sh:['single'],st:['IZ','PWR','ISO','DUO','DIVE','TRAP','DRAW'],wk:['TOSS','PIN','JET','OPT'],
+'BEAR':{n:'46 Bear',box:8,sh:['single'],st:['IZ','PWR','ISO','DUO','DIVE','TRAP','DRAW','QBD'],wk:['TOSS','PIN','JET','OPT'],
  why:['the center and both guards are covered, so there are no free double-teams inside','eight packed in tight leaves one defender to set the edge'],
  p:[['W',1.2,-5],['T',1,-2.1],['N',1,0],['T',1,2.1],['E',1,4.6],['S',1.2,6.3],['M',4.2,-1],['$',4.5,2.2]]},
-'WIDE9':{n:'Wide-9',box:7,sh:['two','single'],st:['OZ','TOSS','PIN','BUCK','JET'],wk:['TRAP','WHAM','CTR','DRAW','DIVE'],
+'WIDE9':{n:'Wide-9',box:7,sh:['two','single'],st:['OZ','TOSS','PIN','BUCK','JET'],wk:['TRAP','WHAM','CTR','DRAW','QBD','DIVE'],
  why:['ends aligned extra-wide crush stretch and sweep blocking','the inside gaps are huge, and the rush sails past delayed handoffs'],
  p:[['E',1.2,-6.6],['T',1,-2.1],['T',1,1.4],['E',1.2,6.6],['W',4.5,-2.8],['M',4.5,0.3],['S',4.5,3.6]]},
-'FIVE2':{n:'5-2 Eagle',box:8,sh:['single'],st:['OPT','ZR','IZ','QBP','SNK'],wk:['JET','TOSS','DRAW'],
+'FIVE2':{n:'5-2 Eagle',box:8,sh:['single'],st:['OPT','ZR','IZ','QBP','SNK','QBD'],wk:['JET','TOSS','DRAW'],
  why:['five down linemen and a rolled safety play assignment football against reads','heavy and slow, so speed to the perimeter and delayed handoffs catch it'],
  p:[['E',1,-5.4],['T',1,-3.4],['N',1,0],['T',1,3.4],['E',1,5.4],['W',4.2,-1.8],['M',4.2,1.8],['$',6.5,4.5]]},
-'GL':{n:'Goal line 6-2',box:9,sh:['single'],st:['SNK','DIVE','ISO','PWR','DUO','QBP','IZ','WHAM'],wk:['TOSS','PIN','JET','OPT'],
+'GL':{n:'Goal line 6-2',box:9,sh:['single'],st:['SNK','DIVE','ISO','PWR','DUO','QBP','IZ','WHAM','QBD'],wk:['TOSS','PIN','JET','OPT'],
  why:['every gap is filled with a body charging low','everyone crashes inside, so the first man wide is often unblocked'],
  p:[['E',0.9,-4.9],['T',0.9,-2.8],['T',0.9,-0.7],['T',0.9,0.7],['T',0.9,2.8],['E',0.9,4.9],['W',3,-2],['M',3,2],['$',4,5.5]]},
-'DIME':{n:'Dime',box:5,nb:2,sh:['two'],st:['JET'],wk:['DRAW','ISO','IZ','DUO','DIVE','QBP','TRAP','PWR'],
+'DIME':{n:'Dime',box:5,nb:2,sh:['two'],st:['JET'],wk:['DRAW','QBD','ISO','IZ','DUO','DIVE','QBP','TRAP','PWR'],
  why:['six defensive backs rally to the ball in space','only five in the box, an open invitation to run inside'],
  p:[['E',1,-4.2],['T',1,-1.4],['T',1,1.4],['E',1,4.2],['M',6,0]]}
 };
@@ -251,7 +252,7 @@ const PATHS={
  PIN:[[-5.5,3],[-2,7],8.5],BUCK:[[-5.5,2.5],[-2,6],7],JET:[[-1.6,-1.5],[-1.4,4],[-0.5,9],11],
  DRAW:[[-5.6,1.2,3],[-1,0.6],0.8],ZRg:[[-4.6,0],[-1,-1.5],-2],ZRk:[[-4.5,1.5],[-1.5,4.5],5.5],
  OPTk:[[-2.5,2.5],[-1,4.5],5],OPTp:[[-5.5,4],[-3,7.5],[-0.5,10],11],QBP:[[-3.5,0.8],[-1,2.6],3],
- SNK:[[-1.4,0],0.3],WHAM:[[-3.5,0.3],[-1,0.7],0.8]
+ SNK:[[-1.4,0],0.3],QBD:[[-6.8,0],[-6.9,0.1,3],[-1,0.4],0.5],WHAM:[[-3.5,0.3],[-1,0.7],0.8]
 };
 const PULL={PWR:{LG:[[-1.6,-0.5],[-0.6,2.6],[0.8,3.2]]},CTR:{LG:[[-1.6,0],[0.4,4.2]],LT:[[-1.7,0],[-0.6,3],[1.4,3.6]]},
  TRAP:{LG:[[-1.4,0],[0.4,1.9]]},BUCK:{LG:[[-1.6,1],[0.3,5]],RG:[[-1.6,2.4],[1.2,6.5]]},PIN:{C:[[-1.4,2],[0,7.8]],RG:[[-1.6,4],[1,9.2]]}};
@@ -292,7 +293,7 @@ function genSc(r){
  return{down,dist:Math.min(dist,100-ball),ball,ctx:ctxGen(r)};
 }
 function persFor(sc){const c=cat(sc);return c==='goal'?['12','21','22','23']:c==='short'?['11','12','21','22','23']:c==='long'?['10','11','12','21']:['10','11','12','21','22']}
-function playsFor(sc,pk){return PERS[pk].p.filter(p=>!(p==='SNK'&&sc.dist>2)&&!(p==='DRAW'&&sc.dist<=2))}
+function playsFor(sc,pk){return PERS[pk].p.filter(p=>!(p==='SNK'&&sc.dist>2)&&!((p==='DRAW'||p==='QBD')&&sc.dist<=2))}
 function defense(sc,pk,key){
  const r=rng(key),c=cat(sc),w={...DW[c]};
  if(c==='short'&&ytg(sc)>10)w.GL=0;
@@ -305,7 +306,7 @@ function defense(sc,pk,key){
  return{f,sh};
 }
 const boxOf=d=>FRONTS[d.f].box+(d.sh==='single'&&FRONTS[d.f].sh.length>1?1:0);
-const blkOf=(pk,pl)=>PERS[pk].blk+(['ZR','OPT','QBP','SNK'].includes(pl)?1:0);
+const blkOf=(pk,pl)=>PERS[pk].blk+(['ZR','OPT','QBP','QBD','SNK'].includes(pl)?1:0);
 function sim(sc,pk,pl,d,key){
  const r=rng(key),P=PLAYS[pl],F=FRONTS[d.f],box=boxOf(d),blk=blkOf(pk,pl),diff=clamp(box-blk,-3,3);
  let m=P.m-diff*(P.o?.45:.85),sd=P.sd,pex=.05,pf=.012,tag='even';
@@ -546,7 +547,7 @@ function snap(delay){
 function animate(done){
  const R=st.run,L=R.last,pl=L.pl,off=offense(R.pk).map(o=>({...o})),defs=defLayout(R.def,off).map(d=>({...d,def:1}));
  $('#boxz').innerHTML='';$('#lbl').innerHTML='';trail.setAttribute('d','');
- let carId=['SNK','QBP'].includes(pl)?'QB':pl==='JET'?'H':'RB',pk=pl;
+ let carId=['SNK','QBP','QBD'].includes(pl)?'QB':pl==='JET'?'H':'RB',pk=pl;
  if(pl==='ZR'){carId=L.alt?'QB':'RB';pk=L.alt?'ZRk':'ZRg'}
  if(pl==='OPT'){carId=L.alt?'QB':'RB';pk=L.alt?'OPTk':'OPTp'}
  const car=off.find(o=>o.id===carId);car.r='car';
@@ -566,7 +567,7 @@ function animate(done){
  const dir=1,pulls=PULL[pl]||{};
  off.forEach(o=>{if(o===car)return;
   if(o.r==='ol'){if(pulls[o.id])o.k=pathKeys([[o.x,o.y],...pulls[o.id]],0,.75);
-   else if(pl==='DRAW')o.k=[{t:0,x:o.x,y:o.y},{t:.3,x:o.x-1.2,y:o.y},{t:.8,x:o.x+0.6,y:o.y+.3}];
+   else if(pl==='DRAW'||pl==='QBD')o.k=[{t:0,x:o.x,y:o.y},{t:.3,x:o.x-1.2,y:o.y},{t:.8,x:o.x+0.6,y:o.y+.3}];
    else o.k=[{t:0,x:o.x,y:o.y},{t:.3,x:o.x+1.2,y:o.y+(PLAYS[pl].o?.7:.4)*dir},{t:1,x:o.x+1.6,y:o.y+(PLAYS[pl].o?1:.5)*dir}];}
   else if(o.id==='QB'){const tw=pl==='TOSS'||pl==='OPT'?[-2.2,1.8]:[o.x-0.4,0.8];o.k=[{t:0,x:o.x,y:o.y},{t:th,x:tw[0],y:tw[1]},{t:Math.min(1,th+.35),x:tw[0]-1.5,y:-2.5}]}
   else if(o.r==='fb'){o.k=[{t:0,x:o.x,y:o.y},{t:.35,x:0.6,y:endY*.8},{t:.8,x:Math.max(0.8,Math.min(end.x-1.2,4)),y:endY}]}
@@ -626,7 +627,7 @@ function film(){
  openD('Film room',`<p class="muted" style="margin-top:0">Single-high safety looks roll a safety into the box (+1). Count the box, compare it to your blockers, then attack what the front gives up.</p>
  <h3 style="font-size:24px;margin:8px 0">Fronts</h3><table class="stack"><thead><tr><th>Front</th><th>Box</th><th>Stops</th><th>Gives up</th></tr></thead><tbody>${fr}</tbody></table>
  <h3 style="font-size:24px;margin:20px 0 8px">Run plays</h3><table class="stack"><thead><tr><th>Play</th><th>How it works</th><th>Personnel</th></tr></thead><tbody>${pr}</tbody></table>
- <p class="muted small">Blockers: 10 = 5, 11 = 6, 12 and 21 = 7, 22 = 8, 23 = 9. Zone Read, Speed Option and QB runs add one, because the QB is a runner or reads a defender instead of blocking him.</p>`);
+ <p class="muted small">Blockers: 10 = 5, 11 = 6, 12 and 21 = 7, 22 = 8, 23 = 9. Zone Read, Speed Option and QB runs (Sneak, Power, Draw) add one, because the QB is a runner or reads a defender instead of blocking him.</p>`);
 }
 $('#bFilm').onclick=film;
 $('#bHelp').onclick=()=>openD('How to play',`<ol class="steps">
